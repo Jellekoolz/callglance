@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src wss://ntfy.adminforge.de; img-src 'self'; frame-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#103f38">
+<title>CallGlance · Call alerts</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script defer src="vendor/qrcode.js"></script><script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><span class="brand"><img src="mark.svg" alt="" width="42" height="42">CallGlance</span>
+<select id="locale" aria-label="Language"><option value="en">English</option><option value="nl">Nederlands</option><option value="de">Deutsch</option><option value="es">Español</option><option value="fr">Français</option></select></header>
+<main>
+<section class="hero">
+<div class="copy">
+<p class="status" id="status" role="status"></p>
+<h1 id="title"></h1>
+<p id="info"></p>
+<ol id="steps" hidden><li data-t="scan"></li><li data-t="allow"></li><li data-t="test"></li></ol>
+<div id="actions"><button class="primary" data-t="create" id="create"></button><label><input id="remember" type="checkbox"> <span data-t="remember"></span></label></div>
+<details id="manual" hidden><summary data-t="manual"></summary><code id="code" dir="ltr"></code></details>
+<div id="controls" hidden><button id="notify" data-t="notify" class="primary"></button><button id="reset" data-t="reset" class="quiet"></button></div>
+</div>
+<div class="art">
+<div id="orbit" aria-hidden="true"><div class="halo"></div><div class="halo"></div><div class="halo"></div><div class="halo"></div></div>
+<div class="device" id="device"><svg viewBox="0 0 200 142" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><path d="M155 110H22V27q0-9 10-9h112q11 0 11 10v14M11 110h121l-4 9H22q-9 0-11-9Z"/><rect x="134" y="46" width="49" height="85" rx="9" fill="#104a40"/><path d="M154 55h9m-8 66h7"/><path d="M71 57q3-5 7-1l6 8-4 6q3 6 9 9l5-4 10 7q2 3-3 7-11 5-23-8-13-14-7-24Z" fill="currentColor" stroke-width="2"/><path d="M90 53q12 1 14 14m-14-6q4 1 5 5" stroke-width="3"/></svg></div>
+<div class="qr" id="qr" hidden><canvas width="360" height="360" role="img" aria-label="CallGlance QR"></canvas><p data-t="secret"></p></div>
+</div>
+</section>
+<div id="feed" aria-live="polite"></div>
+<p class="notice" id="notice" role="status" hidden></p>
+<div class="bottom"><p data-t="explain"></p><div><a id="privacy" target="_blank" rel="noopener noreferrer" href="privacy.html" data-t="privacy"></a> · <a href="mailto:jelle@kool.eu" data-t="contact"></a> · <a href="https://adminforge.de/nutzungsbestimmungen" target="_blank" rel="noopener noreferrer" data-t="terms"></a></div></div>
+<details><summary data-t="help"></summary><p data-t="helpbody"></p></details>
+<noscript>CallGlance needs JavaScript to generate your pairing code on this device.</noscript>
+</main>
+</body></html>
